@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSwap | Learn. Teach. Connect.</title>
+
+    <link rel="stylesheet" href="foundsystem.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span>Skill</span>Swap
+        </div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#how">How It Works</a>
+            <a href="#skills">Skills</a>
+            <a href="#matches">Matches</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <button class="login-btn" onclick="showLogin()">Login</button>
+            <button class="primary-btn" onclick="showSignup()">Get Started</button>
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+            <div class="badge">🚀 Learn From Each Other</div>
+
+            <h1>
+                Your Skills Are
+                <span>Worth Sharing.</span>
+            </h1>
+
+            <p>
+                Connect with students who have the skills you want to learn
+                and share the skills you already know.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="scrollToMatches()">
+                    Find My Skill Partner →
+                </button>
+
+                <button class="outline-btn" onclick="scrollToHow()">
+                    How It Works
+                </button>
+            </div>
+
+            <div class="stats">
+                <div>
+                    <h3>2.5K+</h3>
+                    <p>Students</p>
+                </div>
+
+                <div>
+                    <h3>500+</h3>
+                    <p>Skills</p>
+                </div>
+
+                <div>
+                    <h3>1.8K+</h3>
+                    <p>Connections</p>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="floating-card top-card">
+                🎯 92% Match
+            </div>
+
+            <div class="profile-main">
+                <div class="avatar large">A</div>
+
+                <h3>Arun Kumar</h3>
+                <p>Full Stack Developer</p>
+
+                <div class="skill-list">
+                    <span>Python</span>
+                    <span>Django</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <div class="match">
+                    <div>
+                        <small>Skill Compatibility</small>
+                        <strong>92%</strong>
+                    </div>
+
+                    <div class="progress">
+                        <div class="progress-fill"></div>
+                    </div>
+                </div>
+
+                <button class="connect-btn" onclick="connectUser(this)">
+                    Connect
+                </button>
+            </div>
+
+            <div class="floating-card bottom-card">
+                ⭐ 4.9 Rating
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how">
+
+        <div class="section-title">
+            <span>HOW IT WORKS</span>
+            <h2>Learn. Share. Grow.</h2>
+            <p>
+                SkillSwap makes it simple to exchange knowledge with people
+                who have similar learning goals.
+            </p>
+        </div>
+
+        <div class="steps">
+
+            <div class="step-card">
+                <div class="step-icon">👤</div>
+                <h3>Create Your Profile</h3>
+                <p>
+                    Tell us about yourself and add the skills you can teach
+                    and the skills you want to learn.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">🔍</div>
+                <h3>Find Your Match</h3>
+                <p>
+                    Discover students whose teaching and learning skills
+                    match your interests.
+                </p>
+            </div>
+
+            <div class="step-card">
+                <div class="step-icon">🤝</div>
+                <h3>Connect & Learn</h3>
+                <p>
+                    Send a request, schedule a session and start exchanging
+                    knowledge.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- SKILLS -->
+    <section class="section skills-section" id="skills">
+
+        <div class="section-title">
+            <span>POPULAR SKILLS</span>
+            <h2>What Do You Want To Learn?</h2>
+            <p>Explore skills shared by our community.</p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card" onclick="selectSkill('Python')">
+                <div class="skill-icon python">🐍</div>
+                <h3>Python</h3>
+                <p>420 learners</p>
+            </div>
+
+            <div class="skill-card" onclick="selectSkill('Web Development')">
+                <div class="skill-icon web">🌐</div>
+                <h3>Web Development</h3>
+                <p>380 learners</p>
+            </div>
+
+            <div class="skill-card" onclick="selectSkill('UI/UX Design')">
+                <div class="skill-icon design">🎨</div>
+                <h3>UI/UX Design</h3>
+                <p>260 learners</p>
+            </div>
+
+            <div class="skill-card" onclick="selectSkill('Java')">
+                <div class="skill-icon java">☕</div>
+                <h3>Java</h3>
+                <p>310 learners</p>
+            </div>
+
+            <div class="skill-card" onclick="selectSkill('Data Science')">
+                <div class="skill-icon data">📊</div>
+                <h3>Data Science</h3>
+                <p>220 learners</p>
+            </div>
+
+            <div class="skill-card" onclick="selectSkill('Digital Marketing')">
+                <div class="skill-icon marketing">📢</div>
+                <h3>Digital Marketing</h3>
+                <p>180 learners</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- MATCHES -->
+    <section class="section matches-section" id="matches">
+
+        <div class="section-title">
+            <span>RECOMMENDED FOR YOU</span>
+            <h2>Find Your Skill Partner</h2>
+            <p>
+                Here are some people who might be a great match for you.
+            </p>
+        </div>
+
+
+        <div class="matches-grid">
+
+            <!-- CARD 1 -->
+            <div class="user-card">
+
+                <div class="user-top">
+                    <div class="avatar">A</div>
+
+                    <div>
+                        <h3>Ananya Sharma</h3>
+                        <p>Computer Science Student</p>
+                    </div>
+
+                    <div class="match-score">
+                        95%
+                    </div>
+                </div>
+
+                <div class="skills-row">
+                    <div>
+                        <small>CAN TEACH</small>
+                        <span>Python</span>
+                        <span>Django</span>
+                    </div>
+
+                    <div>
+                        <small>WANTS TO LEARN</small>
+                        <span>UI/UX</span>
+                        <span>React</span>
+                    </div>
+                </div>
+
+                <button class="connect-full" onclick="connectUser(this)">
+                    Connect →
+                </button>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+            <div class="user-card">
+
+                <div class="user-top">
+                    <div class="avatar purple">R</div>
+
+                    <div>
+                        <h3>Rahul Dev</h3>
+                        <p>Frontend Developer</p>
+                    </div>
+
+                    <div class="match-score">
+                        89%
+                    </div>
+                </div>
+
+                <div class="skills-row">
+                    <div>
+                        <small>CAN TEACH</small>
+                        <span>React</span>
+                        <span>CSS</span>
+                    </div>
+
+                    <div>
+                        <small>WANTS TO LEARN</small>
+                        <span>Python</span>
+                        <span>Django</span>
+                    </div>
+                </div>
+
+                <button class="connect-full" onclick="connectUser(this)">
+                    Connect →
+                </button>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+            <div class="user-card">
+
+                <div class="user-top">
+                    <div class="avatar orange">S</div>
+
+                    <div>
+                        <h3>Sneha Priya</h3>
+                        <p>UI/UX Designer</p>
+                    </div>
+
+                    <div class="match-score">
+                        84%
+                    </div>
+                </div>
+
+                <div class="skills-row">
+                    <div>
+                        <small>CAN TEACH</small>
+                        <span>Figma</span>
+                        <span>UI/UX</span>
+                    </div>
+
+                    <div>
+                        <small>WANTS TO LEARN</small>
+                        <span>JavaScript</span>
+                        <span>React</span>
+                    </div>
+                </div>
+
+                <button class="connect-full" onclick="connectUser(this)">
+                    Connect →
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CTA -->
+    <section class="cta">
+
+        <div>
+            <h2>Ready to Share Your Skills?</h2>
+
+            <p>
+                Join a community where everyone has something to teach
+                and something to learn.
+            </p>
+        </div>
+
+        <button class="white-btn" onclick="showSignup()">
+            Create Free Profile →
+        </button>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <div class="footer-logo">
+            <span>Skill</span>Swap
+        </div>
+
+        <p>Learn from others. Share what you know.</p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#how">How It Works</a>
+            <a href="#skills">Skills</a>
+            <a href="#matches">Matches</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 SkillSwap. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- LOGIN MODAL -->
+    <div class="modal" id="loginModal">
+
+        <div class="modal-box">
+
+            <button class="close" onclick="closeModal()">×</button>
+
+            <h2>Welcome Back 👋</h2>
+            <p>Login to continue your SkillSwap journey.</p>
+
+            <input type="email" placeholder="Email Address">
+            <input type="password" placeholder="Password">
+
+            <button class="primary-btn modal-btn" onclick="login()">
+                Login
+            </button>
+
+            <p class="modal-switch">
+                Don't have an account?
+                <span onclick="showSignup()">Create one</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- SIGNUP MODAL -->
+    <div class="modal" id="signupModal">
+
+        <div class="modal-box">
+
+            <button class="close" onclick="closeModal()">×</button>
+
+            <h2>Join SkillSwap 🚀</h2>
+            <p>Create your profile and start learning.</p>
+
+            <input type="text" placeholder="Full Name">
+            <input type="email" placeholder="Email Address">
+            <input type="password" placeholder="Create Password">
+
+            <button class="primary-btn modal-btn" onclick="signup()">
+                Create Account
+            </button>
+
+            <p class="modal-switch">
+                Already have an account?
+                <span onclick="showLogin()">Login</span>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
+
